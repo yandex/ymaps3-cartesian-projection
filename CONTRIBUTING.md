@@ -35,7 +35,7 @@ After you create a new tag, or just push changes to the server, ci will be launc
 npm version patch --no-git-tag-version
 git add --all
 git commit -m "New version"
-git tag 0.0.1
+git tag 0.0.2
 git push --tags origin HEAD:main
 ```
 
@@ -55,3 +55,19 @@ For it to work, you need to declare two secrets in the GitHub Action:
 - `APIKEY` - To run autotests on the JS API https://yandex.ru/dev/maps/jsapi/doc/3.0/quickstart.html#get-api-key
 - `REFERRER` - To run autotests on the JS API https://yandex.ru/dev/jsapi30/doc/ru/limit
 - `NPM_TOKEN` - To publish your package to npm
+
+## Development loader
+
+```js
+// Add loader at the beginning of the loader queue
+ymaps3.import.loaders.unshift(async (pkg) => {
+    // Process only this package
+    if (!pkg.includes('@yandex/ymaps3-cartesian-projection')) return;
+
+    // Load script directly. You can use another CDN
+    await ymaps3.import.script(`/dist/index.js`);
+
+    // Return result object
+    return window['@yandex/ymaps3-cartesian-projection'];
+});
+```

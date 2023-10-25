@@ -44,6 +44,8 @@ export class Cartesian implements Projection {
     private _yRange!: number;
     private _worldSize!: number;
 
+    type: 'cartesian';
+
     constructor(bounds: [LngLat, LngLat], cycled: [boolean, boolean] = [false, false]) {
         this._bounds = bounds;
         this._cycled = cycled;
