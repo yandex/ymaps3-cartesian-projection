@@ -41,26 +41,18 @@ console.log(projection.fromWorldCoordinates({x: 0, y: -0.125})) // [0, -75]
 
 ### Usage without npm
 
-You can use some CDN with `ymaps3.import` JS API module loading handler on your page:
+You can use CDN with module loading handler in JS API on your page.
+
+By default `ymaps3.import` can load self modules.
+Just use `ymaps3.registerCdn` and `ymaps3.import`:
 
 ```js
-const pkg = await ymaps3.import('@yandex/ymaps3-cartesian-projection');
-```
+// register in `ymaps3.import` which CDN to take the package from
+ymaps3.import.registerCdn('https://cdn.jsdelivr.net/npm/{package}', '@yandex/ymaps3-cartesian-projection@latest');
 
-**_NOTE:_**
-By default `ymaps3.import` can load self modules, scripts or style.
-To make the code above work, you should add a loader:
+// ...
 
-```js
-// Add loader at the beginning of the loader queue
-ymaps3.import.loaders.unshift(async (pkg) => {
-    // Process only this package
-    if (!pkg.includes('@yandex/ymaps3-cartesian-projection')) return;
-
-    // Load script directly. You can use another CDN
-    await ymaps3.import.script(`https://unpkg.com/${pkg}/dist/index.js`);
-
-    // Return result object
-    return window['@yandex/ymaps3-cartesian-projection'];
-});
+// import package from CDN
+await ymaps3.ready;
+const {Cartesian} = await ymaps3.import('@yandex/ymaps3-cartesian-projection');
 ```
