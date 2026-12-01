@@ -7,7 +7,7 @@ Yandex JS API package
 
 This package will project your cartesian dimensions to Yandex JS API world representation (see scheme of work below). Then you can use it as `YMap` `location` property, in `YMapListener` handlers, etc.
 
-![projection scheme](https://github.com/ymaps/ymaps3-cartesian-projection/blob/main/projection_scheme.png?raw=true)
+![projection scheme](./projection_scheme.png)
 
 ## Install
 

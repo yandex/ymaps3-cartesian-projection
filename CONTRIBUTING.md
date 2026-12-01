@@ -1,60 +1,34 @@
 # Contributing
 
-> To get started in the `.env` file, you need to declare `APIKEY` https://yandex.ru/dev/maps/jsapi/doc/3.0/quickstart.html#get-api-key:
-
-To get started:
+Install dependencies with the version of Node.js specified in `.nvmrc`.
 
 ```sh
 nvm use
-npm start
-```
-
-or so if you didn't create the `.env` file
-
-```sh
-REFERRER=%REFERRER% APIKEY=%APIKEY% npm start
-```
-
-To check with linter:
-
-```sh
+npm ci
 npm run lint
+npm test
 ```
 
-For the final build:
+To run the examples or build the browser bundles, put your Maps JS API key in
+`APIKEY` in a local `.env` file or export it in your shell. Configure your key
+for the origin used by the local examples. [Get a Maps JS API key](https://yandex.com/maps-api/docs/js-api/quickstart.html).
 
 ```sh
+npm start
 npm run build
+npm pack --dry-run
 ```
 
-## GitHub actions
+## GitHub Actions
 
-After you create a new tag, or just push changes to the server, ci will be launched
+CI runs on pull requests into `main` and on pushes to `main`. It uses the
+repository's `APIKEY` secret for the Webpack build. Pull requests from forks
+run lint, unit tests and the ESM build without credentials.
 
-```sh
-npm version patch --no-git-tag-version
-git add --all
-git commit -m "New version"
-git tag 0.0.2
-git push --tags origin HEAD:main
-```
-
-or run
-
-```sh
-npm run bump
-```
-
-CI described here
-
-- `.github/workflows/release.yml` - triggered when a new tag is created
-- `.github/workflows/tests.yml` - triggers on any push to the main branch
-
-For it to work, you need to declare two secrets in the GitHub Action:
-
-- `APIKEY` - To run autotests on the JS API https://yandex.ru/dev/maps/jsapi/doc/3.0/quickstart.html#get-api-key
-- `REFERRER` - To run autotests on the JS API https://yandex.ru/dev/jsapi30/doc/ru/limit
-- `NPM_TOKEN` - To publish your package to npm
+Maintainers can run `npm run bump` from a clean, up-to-date `main` to commit a
+patch version and push the release tag. The tag must match the package version
+without a `v` prefix. The release workflow publishes via
+[npm Trusted Publishing](https://docs.npmjs.com/trusted-publishers/).
 
 ## Development loader
 
